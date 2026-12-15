@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.40.0@22922b181c24ab542bdd1b8c035d69c9056b0e28">
+  <file src="src/Helpers/S3.php">
+    <NoEnvOutsideConfig>
+      <code><![CDATA[env]]></code>
+      <code><![CDATA[env]]></code>
+      <code><![CDATA[env]]></code>
+      <code><![CDATA[env]]></code>
+    </NoEnvOutsideConfig>
+  </file>
+  <file src="src/Helpers/Storage.php">
+    <FalsableReturnStatement>
+      <code><![CDATA[self::storage()->putFileAs($path, $contents, $name, $options)]]></code>
+    </FalsableReturnStatement>
+    <UndefinedInterfaceMethod>
+      <code><![CDATA[url]]></code>
+    </UndefinedInterfaceMethod>
+  </file>
+  <file src="src/Helpers/Strings.php">
+    <InvalidNullableReturnType>
+      <code><![CDATA[String]]></code>
+      <code><![CDATA[String]]></code>
+    </InvalidNullableReturnType>
+    <NullableReturnStatement>
+      <code><![CDATA[preg_replace('/ /', '', $input)]]></code>
+      <code><![CDATA[preg_replace('/(?<!^)(?<![A-Z])[A-Z]/', ' $0', $input)]]></code>
+    </NullableReturnStatement>
+  </file>
+  <file src="src/Jobs/DebouncedJob.php">
+    <InvalidOperand>
+      <code><![CDATA[! $this->getWaitTime() > 0]]></code>
+    </InvalidOperand>
+  </file>
+  <file src="src/Observers/OrderedObserver.php">
+    <UndefinedPropertyFetch>
+      <code><![CDATA[$creating::$_orderedColumn]]></code>
+      <code><![CDATA[$instance::$_orderedColumn]]></code>
+      <code><![CDATA[$model::$_orderedColumn]]></code>
+      <code><![CDATA[$model::$_orderedColumn]]></code>
+      <code><![CDATA[$saving::$_orderedColumn]]></code>
+      <code><![CDATA[$saving::$_orderedColumn]]></code>
+      <code><![CDATA[$saving::$_orderedColumn]]></code>
+      <code><![CDATA[$updating::$_orderedColumn]]></code>
+    </UndefinedPropertyFetch>
+  </file>
+  <file src="src/Scopes/OrderedScope.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function apply(Builder $builder, Model $model) : void]]></code>
+    </MissingOverrideAttribute>
+  </file>
+  <file src="src/SidekickFacade.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[protected static function getFacadeAccessor()]]></code>
+    </MissingOverrideAttribute>
+  </file>
+  <file src="src/SidekickServiceProvider.php">
+    <MissingOverrideAttribute>
+      <code><![CDATA[public function configurePackage(Package $package): void]]></code>
+    </MissingOverrideAttribute>
+  </file>
+</files>
