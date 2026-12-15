@@ -87,8 +87,9 @@ class DebouncedJob implements ShouldQueue
 
         $now = now();
 
-        $minimumWait = $minimum->diffInMilliseconds($now, absolute: false);
-        $maximumWait = $maximum->diffInMilliseconds($now, absolute: false);
+        // Carbon 2 truncates fractional milliseconds. Apply the same conversion with Carbon 3.
+        $minimumWait = (int) $minimum->diffInMilliseconds($now, absolute: false);
+        $maximumWait = (int) $maximum->diffInMilliseconds($now, absolute: false);
 
         if ($minimumWait < 0) {
             $minimumWait = 0;
