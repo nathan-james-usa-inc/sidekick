@@ -1,9 +1,10 @@
-version: "3.7"
 services:
   app:
     build:
       context: ./
       dockerfile: ./docker/Dockerfile
+      args:
+        INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
     image: sidekick
     container_name: sidekick-app
     restart: unless-stopped
