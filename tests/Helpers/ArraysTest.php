@@ -7,8 +7,7 @@ use AlwaysOpen\Sidekick\Tests\TestCase;
 
 class ArraysTest extends TestCase
 {
-    /** @test */
-    public function mergeEmptyArrayIntoExisting()
+    public function test_merge_empty_array_into_existing(): void
     {
         $expected = [123];
         $this->assertEquals(
@@ -17,8 +16,7 @@ class ArraysTest extends TestCase
         );
     }
 
-    /** @test */
-    public function mergeExistingArrayIntoEmpty()
+    public function test_merge_existing_array_into_empty(): void
     {
         $expected = [123];
         $this->assertEquals(
@@ -27,8 +25,7 @@ class ArraysTest extends TestCase
         );
     }
 
-    /** @test */
-    public function mergeTwoNestedArrays()
+    public function test_merge_two_nested_arrays(): void
     {
         $array1 = ['found' => [
             '0',

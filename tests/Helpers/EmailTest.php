@@ -7,45 +7,38 @@ use AlwaysOpen\Sidekick\Tests\TestCase;
 
 class EmailTest extends TestCase
 {
-    /** @test */
-    public function withDots()
+    public function test_with_dots(): void
     {
         $this->assertEquals('testemail@domain.com', Email::normalizeFullEmail('te.st.email@domain.com'));
     }
 
-    /** @test */
-    public function withDashes()
+    public function test_with_dashes(): void
     {
         $this->assertEquals('testemail@domain.com', Email::normalizeFullEmail('test-email@domain.com'));
     }
 
-    /** @test */
-    public function withSubDomain()
+    public function test_with_sub_domain(): void
     {
         $this->assertEquals('testemail@domain.com', Email::normalizeFullEmail('test.email@sub.domain.com'));
     }
 
-    /** @test */
-    public function withCapitals()
+    public function test_with_capitals(): void
     {
         $this->assertEquals('testemail@domain.com', Email::normalizeFullEmail('TeStEmail@DomAin.cOm'));
     }
 
-    /** @test */
-    public function withEverything()
+    public function test_with_everything(): void
     {
         $this->assertEquals('testemail@domain.com', Email::normalizeFullEmail('TeS.-tE-mail@multi.sub.sub.DomAin.cOm'));
     }
 
-    /** @test */
-    public function invalidAddress()
+    public function test_invalid_address(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         Email::normalizeFullEmail('TeS.-tE-mail@not.1');
     }
 
-    /** @test */
-    public function aliasedDomain()
+    public function test_aliased_domain(): void
     {
         $normalizedEmailOne = Email::normalizeFullEmail('TeS.tEmail@me.COM');
         $normalizedEmailTwo = Email::normalizeFullEmail('Te-StEm.ail@icloud.COM');

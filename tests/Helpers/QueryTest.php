@@ -8,8 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class QueryTest extends TestCase
 {
-    /** @test */
-    public function simpleQuery()
+    public function test_simple_query(): void
     {
         $query = DB::table('fake');
 
@@ -19,8 +18,7 @@ class QueryTest extends TestCase
         $this->assertStringContainsString('fake', $sqlString);
     }
 
-    /** @test */
-    public function complexQuery()
+    public function test_complex_query(): void
     {
         $query = DB::table('fake')
             ->join('another', 'another.key', '=', 'fake.key')

@@ -8,35 +8,30 @@ use AlwaysOpen\Sidekick\Tests\TestCase;
 
 class StringsTest extends TestCase
 {
-    /** @test */
-    public function properlyChangesClassToJustName()
+    public function test_properly_changes_class_to_just_name(): void
     {
         $this->assertNotEquals('Strings', Strings::class);
         $this->assertEquals('Strings', Strings::nameFromClass(Strings::class));
     }
 
-    /** @test */
-    public function nullClassFromName()
+    public function test_null_class_from_name(): void
     {
         $this->assertEquals('', Strings::modelClassFromName(null));
     }
 
-    /** @test */
-    public function invalidClassFromName()
+    public function test_invalid_class_from_name(): void
     {
         $this->assertEquals('Not A Class', Strings::modelClassFromName('Not A Class'));
     }
 
-    /** @test */
-    public function properlyAddsSpacing()
+    public function test_properly_adds_spacing(): void
     {
         $expected = 'My New Sentence';
         $input = 'MyNewSentence';
         $this->assertEquals($expected, Strings::pascalToSpaces($input));
     }
 
-    /** @test */
-    public function properlyPrettifiesClassName()
+    public function test_properly_prettifies_class_name(): void
     {
         $expected = 'Strings';
         $this->assertNotEquals($expected, Strings::class);
@@ -47,16 +42,14 @@ class StringsTest extends TestCase
         $this->assertEquals($expected, Strings::nameFromClassPretty(SidekickFacade::class));
     }
 
-    /** @test */
-    public function properlyCreatesPascal()
+    public function test_properly_creates_pascal(): void
     {
         $input = 'My New Sentence';
         $expected = 'MyNewSentence';
         $this->assertEquals($expected, Strings::spacesToPascal($input));
     }
 
-    /** @test */
-    public function properlyPrettifiesName()
+    public function test_properly_prettifies_name(): void
     {
         $input = 'Strings';
         $expected = 'Strings';
