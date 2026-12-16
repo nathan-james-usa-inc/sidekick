@@ -1,33 +1,27 @@
 name: Psalm
 
-on:
-  push:
-    paths:
-      - '**.php'
-      - 'psalm.xml.dist'
+on: [push, pull_request]
+
+permissions:
+  contents: read
 
 jobs:
   psalm:
-    name: psalm
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v6
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.0'
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
+          php-version: '8.6'
+          extensions: dom, curl, mbstring, pdo_sqlite, simplexml, zip
           coverage: none
+          tools: composer:2.11.4
+        env:
+          fail-fast: true
 
-      - name: Cache composer dependencies
-        uses: actions/cache@v2
-        with:
-          path: vendor
-          key: composer-${{ hashFiles('composer.lock') }}
+      - name: Install dependencies
+        run: composer update --prefer-dist --prefer-stable --no-interaction
 
-      - name: Run composer install
-        run: composer install -n --prefer-dist
-
-      - name: Run psalm
-        run: ./vendor/bin/psalm --output-format=github
+      - name: Run Psalm
+        run: composer psalm -- --output-format=github

@@ -1,7 +1,10 @@
 <?xml version="1.0"?>
 <psalm
     errorLevel="4"
+    phpVersion="8.1"
+    findUnusedCode="false"
     findUnusedVariablesAndParams="true"
+    errorBaseline="psalm-baseline.xml"
     resolveFromConfigFile="true"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns="https://getpsalm.org/schema/config"

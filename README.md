@@ -1,26 +1,55 @@
 # A collection of helper classes to make fighting the good fight easier
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/always-open/sidekick.svg?style=flat-square)](https://packagist.org/packages/always-open/sidekick)
-[![GitHub Tests Action Status](https://img.shields.io/github/workflow/status/always-open/sidekick/run-tests?label=tests)](https://github.com/always-open/sidekick/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/workflow/status/always-open/sidekick/Check%20&%20fix%20styling?label=code%20style)](https://github.com/always-open/sidekick/actions?query=workflow%3A"Check+%26+fix+styling"+branch%3Amain)
-[![Total Downloads](https://img.shields.io/packagist/dt/always-open/sidekick.svg?style=flat-square)](https://packagist.org/packages/always-open/sidekick)
-[![Maintainability](https://api.codeclimate.com/v1/badges/49ee42b487aad513866f/maintainability)](https://codeclimate.com/github/always-open/sidekick/maintainability)
+[![Latest release](https://img.shields.io/github/v/release/nathan-james-usa-inc/sidekick?label=release)](https://github.com/nathan-james-usa-inc/sidekick/releases)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/nathan-james-usa-inc/sidekick/run-tests.yml?branch=5.x&label=tests)](https://github.com/nathan-james-usa-inc/sidekick/actions/workflows/run-tests.yml)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/nathan-james-usa-inc/sidekick/php-cs-fixer.yml?branch=5.x&label=code%20style)](https://github.com/nathan-james-usa-inc/sidekick/actions/workflows/php-cs-fixer.yml)
 
 Collection of helper classes to make fighting the good fight even easier.
 
 ## Installation
 
-You can install the package via composer:
+Once this fork has a `v5.0.0` tag, run these commands from the root of the project that uses Sidekick.
 
 ```bash
-composer require always-open/sidekick
+composer config repositories.sidekick vcs https://github.com/nathan-james-usa-inc/sidekick.git
+composer require 'always-open/sidekick:^5.0'
 ```
 
-## Version Support
-| Sidekick version | PHP Version     |
-|------------------|-----------------|
-| 1.x              | PHP 7.4 and 8.x |
-| 4.x              | PHP 8.x+        |
+The repository entry tells Composer to resolve `always-open/sidekick` from this fork. If your project already lists another repository that provides the package, place the fork first in the root `composer.json` repository list.
+
+## Version support
+
+Sidekick 5.0 requires PHP 8.1 or later in the PHP 8 series and supports Laravel 9 through 13. The test matrix uses these combinations.
+
+| Laravel | PHP |
+| --- | --- |
+| 9 | 8.1, 8.2 |
+| 10 | 8.1, 8.2, 8.3 |
+| 11 | 8.2, 8.3, 8.4 |
+| 12 | 8.2, 8.3, 8.4, 8.5 |
+| 13 | 8.3, 8.4, 8.5, 8.6 |
+
+Use Laravel 13.44 or later with PHP 8.6.
+
+### Upgrading to Laravel 11.3 or later
+
+Before upgrading to Laravel 11.3 or later, replace Sidekick's `ModelHasAttribute` trait on any Eloquent models that use it, including shared base models. Update calls to Sidekick's `hasAttribute()` to use `hasArrayableAttribute()`.
+
+```diff
+-use AlwaysOpen\Sidekick\Models\Traits\ModelHasAttribute;
++use AlwaysOpen\Sidekick\Models\Traits\ModelHasArrayableAttribute;
+
+ class Example extends Model
+ {
+-    use ModelHasAttribute;
++    use ModelHasArrayableAttribute;
+ }
+
+-$model->hasAttribute('example');
++$model->hasArrayableAttribute('example');
+```
+
+The new method checks for a key in `attributesToArray()`. A visible key with a null value counts as present. A hidden key is excluded. You can make this change with Sidekick 5.0 while still using Laravel 9 or 10. The legacy trait remains available on those versions.
 
 ## Usage
 
@@ -111,6 +140,13 @@ other instances when one of their sort values is updated to keep all in proper o
 composer test
 ```
 
+The development container uses PHP 8.6. Set `INSTALL_XDEBUG=true` when building to opt into the Xdebug prerelease.
+
+```bash
+docker compose run --rm app composer update --prefer-dist
+docker compose run --rm app composer test
+```
+
 ## Changelog
 
 Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
@@ -121,7 +157,7 @@ Please see [CONTRIBUTING](.github/CONTRIBUTING.md) for details.
 
 ## Security Vulnerabilities
 
-Please review [our security policy](../../security/policy) on how to report security vulnerabilities.
+Please review the security policy for reporting instructions. [Security policy](https://github.com/nathan-james-usa-inc/sidekick/security/policy)
 
 ## Credits
 

@@ -2,46 +2,95 @@ name: run-tests
 
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
+    branches: [5.x]
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    name: PHP ${{ matrix.versions.php }} / Laravel ${{ matrix.versions.laravel }} / ${{ matrix.stability }}
+    runs-on: ubuntu-24.04
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        php: [8.0]
-        laravel: [8.*]
         stability: [prefer-lowest, prefer-stable]
-        include:
-          - laravel: 8.*
-            testbench: ^6.6
-
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+        versions:
+          - {php: '8.1', laravel: '9', testbench: '^7.0'}
+          - {php: '8.2', laravel: '9', testbench: '^7.0'}
+          - {php: '8.1', laravel: '10', testbench: '^8.0'}
+          - {php: '8.2', laravel: '10', testbench: '^8.0'}
+          - {php: '8.3', laravel: '10', testbench: '^8.0'}
+          - {php: '8.2', laravel: '11', testbench: '^9.0'}
+          - {php: '8.3', laravel: '11', testbench: '^9.0'}
+          - {php: '8.4', laravel: '11', testbench: '^9.0'}
+          - {php: '8.2', laravel: '12', testbench: '^10.0'}
+          - {php: '8.3', laravel: '12', testbench: '^10.0'}
+          - {php: '8.4', laravel: '12', testbench: '^10.0'}
+          - {php: '8.5', laravel: '12', testbench: '^10.0'}
+          - {php: '8.3', laravel: '13', testbench: '^11.0'}
+          - {php: '8.4', laravel: '13', testbench: '^11.0'}
+          - {php: '8.5', laravel: '13', testbench: '^11.0'}
+          - {php: '8.6', laravel: '13', testbench: '^11.0'}
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v6
 
-      - name: Setup PHP
+      - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php }}
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+          php-version: ${{ matrix.versions.php }}
+          extensions: dom, curl, mbstring, pdo_sqlite, simplexml, zip
           coverage: none
+          tools: composer:2.11.4
+        env:
+          fail-fast: true
 
-      - name: Setup problem matchers
-        run: |
-          echo "::add-matcher::${{ runner.tool_cache }}/php.json"
-          echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+      - name: Find Composer cache directory
+        id: composer-cache
+        run: echo "path=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v5
+        with:
+          path: ${{ steps.composer-cache.outputs.path }}
+          key: ${{ runner.os }}-composer-${{ matrix.versions.php }}-${{ matrix.versions.laravel }}-${{ matrix.stability }}-${{ hashFiles('composer.json') }}
+
+      - name: Validate Composer manifest
+        run: composer validate --strict
 
       - name: Install dependencies
+        env:
+          PHP_VERSION: ${{ matrix.versions.php }}
+          LARAVEL_MAJOR: ${{ matrix.versions.laravel }}
+          TESTBENCH_CONSTRAINT: ${{ matrix.versions.testbench }}
+          STABILITY: ${{ matrix.stability }}
         run: |
-          composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-update
-          composer update --${{ matrix.stability }} --prefer-dist --no-interaction
+          composer require "laravel/framework:${LARAVEL_MAJOR}.*" "orchestra/testbench:${TESTBENCH_CONSTRAINT}" --no-update --no-interaction
 
-      - name: Execute tests
-        run: vendor/bin/phpunit
+          # The retired Laravel versions are blocked by advisories across their entire major.
+          # Apply exceptions in these disposable jobs and keep them visible in audit output.
+          case "$LARAVEL_MAJOR" in
+            9|10)
+              composer config --json policy.advisories.ignore '{"laravel/framework":{"on-audit":false},"nesbot/carbon":{"on-audit":false}}'
+              ;;
+            11)
+              composer config --json policy.advisories.ignore '{"laravel/framework":{"on-audit":false}}'
+              ;;
+          esac
+
+          update_args=()
+          if [[ "$PHP_VERSION" == '8.2' && "$LARAVEL_MAJOR" == '9' ]]; then
+            update_args+=(--with=nesbot/carbon:^2.62.1)
+          fi
+          if [[ "$PHP_VERSION" == '8.6' && "$LARAVEL_MAJOR" == '13' ]]; then
+            update_args+=(--with=laravel/framework:^13.44)
+          fi
+          composer update --prefer-dist "--${STABILITY}" --no-interaction "${update_args[@]}"
+
+      - name: Lint PHP on 8.6
+        if: matrix.versions.php == '8.6'
+        run: git ls-files -z -- '*.php' | xargs -0 -n 1 php -d error_reporting=E_ALL -l
+
+      - name: Run tests
+        run: composer test
