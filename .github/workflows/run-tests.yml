@@ -80,6 +80,9 @@ jobs:
           esac
 
           update_args=()
+          if [[ "$PHP_VERSION" == '8.2' && "$LARAVEL_MAJOR" == '9' ]]; then
+            update_args+=(--with=nesbot/carbon:^2.62.1)
+          fi
           if [[ "$PHP_VERSION" == '8.6' && "$LARAVEL_MAJOR" == '13' ]]; then
             update_args+=(--with=laravel/framework:^13.44)
           fi
