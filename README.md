@@ -1,23 +1,25 @@
 # A collection of helper classes to make fighting the good fight easier
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/always-open/sidekick.svg?style=flat-square)](https://packagist.org/packages/always-open/sidekick)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/nathan-james-usa-inc/sidekick/run-tests.yml?branch=4.x&label=tests)](https://github.com/nathan-james-usa-inc/sidekick/actions/workflows/run-tests.yml)
-[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/nathan-james-usa-inc/sidekick/php-cs-fixer.yml?branch=4.x&label=code%20style)](https://github.com/nathan-james-usa-inc/sidekick/actions/workflows/php-cs-fixer.yml)
-[![Total Downloads](https://img.shields.io/packagist/dt/always-open/sidekick.svg?style=flat-square)](https://packagist.org/packages/always-open/sidekick)
+[![Latest release](https://img.shields.io/github/v/release/nathan-james-usa-inc/sidekick?label=release)](https://github.com/nathan-james-usa-inc/sidekick/releases)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/nathan-james-usa-inc/sidekick/run-tests.yml?branch=5.x&label=tests)](https://github.com/nathan-james-usa-inc/sidekick/actions/workflows/run-tests.yml)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/nathan-james-usa-inc/sidekick/php-cs-fixer.yml?branch=5.x&label=code%20style)](https://github.com/nathan-james-usa-inc/sidekick/actions/workflows/php-cs-fixer.yml)
 
 Collection of helper classes to make fighting the good fight even easier.
 
 ## Installation
 
-You can install the package via composer:
+Once this fork has a `v5.0.0` tag, run these commands from the root of the project that uses Sidekick.
 
 ```bash
-composer require always-open/sidekick
+composer config repositories.sidekick vcs https://github.com/nathan-james-usa-inc/sidekick.git
+composer require 'always-open/sidekick:^5.0'
 ```
+
+The repository entry tells Composer to resolve `always-open/sidekick` from this fork. If your project already lists another repository that provides the package, place the fork first in the root `composer.json` repository list.
 
 ## Version support
 
-Sidekick 4.2 requires PHP 8.1 or later in the PHP 8 series and supports Laravel 9 through 13. The test matrix uses these combinations.
+Sidekick 5.0 requires PHP 8.1 or later in the PHP 8 series and supports Laravel 9 through 13. The test matrix uses these combinations.
 
 | Laravel | PHP |
 | --- | --- |
@@ -47,7 +49,7 @@ Before upgrading to Laravel 11.3 or later, replace Sidekick's `ModelHasAttribute
 +$model->hasArrayableAttribute('example');
 ```
 
-The new method checks for a key in `attributesToArray()`. A visible key with a null value counts as present. A hidden key is excluded. You can make this change with Sidekick 4.2 while still using Laravel 9 or 10. The legacy trait remains available on those versions.
+The new method checks for a key in `attributesToArray()`. A visible key with a null value counts as present. A hidden key is excluded. You can make this change with Sidekick 5.0 while still using Laravel 9 or 10. The legacy trait remains available on those versions.
 
 ## Usage
 

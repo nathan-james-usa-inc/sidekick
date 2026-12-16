@@ -3,7 +3,7 @@ name: run-tests
 on:
   push:
   pull_request:
-    branches: [4.x]
+    branches: [5.x]
 
 permissions:
   contents: read
