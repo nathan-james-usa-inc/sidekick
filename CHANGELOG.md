@@ -2,6 +2,10 @@
 
 All notable changes to `sidekick` will be documented in this file.
 
+## 5.0.1
+
+- Fix models using `Ordered` or `CascadeUpdate` throwing a `LogicException` on Laravel 13. Both traits called `observe()` while the model was booting, and `observe()` creates a model instance, which Laravel 13 refuses during boot. Where Eloquent has `whenBooted()`, the observer is now added once the model has booted; older versions keep the previous call.
+
 ## 5.0.0
 
 - **Sidekick 5.0.0 drops PHP 8.0 support.** PHP 8.1 is the new minimum. PHP 8.0 is end-of-life and below the minimum for Laravel 10.

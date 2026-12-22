@@ -11,7 +11,14 @@ trait Ordered
 
     protected static function bootOrdered()
     {
-        parent::observe(OrderedObserver::class);
+        // Laravel 13 refuses to create a model while it's booting, which observe() does, so the observer is
+        // added once the model has booted. Laravel versions without whenBooted() keep the old path.
+        if (method_exists(static::class, 'whenBooted')) {
+            static::whenBooted(static fn () => static::observe(OrderedObserver::class));
+        } else {
+            parent::observe(OrderedObserver::class);
+        }
+
         static::addGlobalScope(new OrderedScope(self::$_orderedColumn));
     }
 }
